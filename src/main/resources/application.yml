@@ -1,0 +1,85 @@
+server:
+  port:8080
+
+spring:
+  application:
+    name: todo-java
+  datasource:
+    url: jdbc:postgresql://localhost:5432/todo_db
+    username: todo_user
+    password: StrongPassword123!
+    hikari:
+      pool-name: TodoHikariPool
+
+      # Pool
+      minimum-idle: 10
+      maximum-pool-size: 30
+      idle-timeout: 300000          # 5 menit
+      max-lifetime: 1800000         # 30 menit
+      connection-timeout: 30000     # 30 detik
+      validation-timeout: 5000
+      keepalive-time: 60000
+
+      auto-commit: false
+      leak-detection-threshold: 5000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpathLdb/migration
+jwt:
+  secret: ${JWT_SECRET:w1ABvZ5J9TB+eb5CqRDicLxMk5I9acxPRkHT6n/YCqthsPhD0ykul8Y6tA/z7Mb29fQSSYy00VvXvExUY6gYVw==}
+  access-token-expiration-ms: 900000
+  refresh-token-expiration-ms: 6048000000
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer: ERROR
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - matrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when_authorized
+      probes:
+        enabled: true
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+      environment: ${APP:local}
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Todo Java Rest API
+    version: "@project.version@"
+
+
+
+
+
