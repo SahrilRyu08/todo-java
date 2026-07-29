@@ -3,6 +3,8 @@ package org.ryu.todo.todojava.auth.exception;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import org.apache.coyote.BadRequestException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +22,8 @@ import java.util.List;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    private static Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     private ResponseEntity<ApiErrorResponse> build(
             HttpStatus status,
@@ -210,7 +214,12 @@ public class GlobalExceptionHandler {
             HttpServletRequest request
     ) {
 
-        ex.printStackTrace();
+        log.error(
+                "Unexpected error on {} {}",
+                request.getMethod(),
+                request.getRequestURI(),
+                ex
+        );
 
         return build(
                 HttpStatus.INTERNAL_SERVER_ERROR,
