@@ -23,8 +23,6 @@ import java.util.List;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    private static Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
-
     private ResponseEntity<ApiErrorResponse> build(
             HttpStatus status,
             ErrorCode code,
@@ -213,14 +211,6 @@ public class GlobalExceptionHandler {
             Exception ex,
             HttpServletRequest request
     ) {
-
-        log.error(
-                "Unexpected error on {} {}",
-                request.getMethod(),
-                request.getRequestURI(),
-                ex
-        );
-
         return build(
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 ErrorCode.INTERNAL_SERVER_ERROR,
