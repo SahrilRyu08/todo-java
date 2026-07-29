@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
+import org.ryu.todo.todojava.AbstractIntegrationTest;
 import org.ryu.todo.todojava.auth.dto.AuthResponse;
 import org.ryu.todo.todojava.auth.dto.RegisterRequest;
 import org.ryu.todo.todojava.security.JwtAuthFilter;
@@ -63,7 +64,6 @@ class AuthControllerRegisterTest {
     }
 
     @Test
-    @Order(1)
     @DisplayName("Should register successfully")
     void register_success() throws Exception {
 
@@ -82,7 +82,6 @@ class AuthControllerRegisterTest {
     }
 
     @Test
-    @Order(2)
     @DisplayName("Should return validation error")
     void register_validation_failed() throws Exception {
 
@@ -105,7 +104,6 @@ class AuthControllerRegisterTest {
     }
 
     @Test
-    @Order(3)
     @DisplayName("Should return conflict when email already exists")
     void register_email_already_exists() throws Exception {
 
@@ -124,7 +122,6 @@ class AuthControllerRegisterTest {
     }
 
     @Test
-    @Order(4)
     @DisplayName("Should return internal server error")
     void register_internal_server_error() throws Exception {
 

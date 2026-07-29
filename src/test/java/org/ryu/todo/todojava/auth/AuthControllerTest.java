@@ -3,6 +3,7 @@ package org.ryu.todo.todojava.auth;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.ryu.todo.todojava.AbstractIntegrationTest;
 import org.ryu.todo.todojava.auth.dto.AuthResponse;
 import org.ryu.todo.todojava.auth.dto.LoginRequest;
 import org.ryu.todo.todojava.auth.dto.RefreshRequest;

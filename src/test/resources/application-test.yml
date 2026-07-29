@@ -1,0 +1,19 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    show-sql: false
+
+  flyway:
+    enabled: false
+
+jwt:
+  secret: w1ABvZ5J9TB+eb5CqRDicLxMk5I9acxPRkHT6n/YCqthsPhD0ykul8Y6tA/z7Mb29fQSSYy00VvXvExUY6gYVw==
+  expiration: 3600000
+  refresh-expiration: 86400000
+
+logging:
+  level:
+    org.testcontainers: INFO
+    com.github.dockerjava: WARN
