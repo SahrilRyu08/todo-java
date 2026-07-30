@@ -69,6 +69,6 @@ public class AuthService {
     private AuthResponse buildAuthResponse(User user) {
         String accessToken = jwtService.generateAccessToken(user.getId(), user.getEmail());
         String refreshToken = jwtService.generateRefreshToken(user.getId(), user.getEmail());
-        return new AuthResponse(accessToken,refreshToken, user.getId(),user.getEmail(),user.getFullName());
+        return new AuthResponse(accessToken,refreshToken,null,  user.getId(),user.getEmail(),user.getFullName());
     }
 }

@@ -48,15 +48,16 @@ class AuthControllerRegisterTest {
     private RegisterRequest validRequest() {
         return new RegisterRequest(
                 "john@example.com",
-                "John Doe",
-                "Password123!"
-        );
+                "Password123!",
+                "John Doe"
+                );
     }
 
     private AuthResponse successResponse() {
         return new AuthResponse(
                 "access-token",
                 "refresh-token",
+                "Bearer",
                 1L,
                 "john@example.com",
                 "John Doe"

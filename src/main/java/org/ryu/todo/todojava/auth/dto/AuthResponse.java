@@ -9,7 +9,9 @@ public record AuthResponse (
         String fullName
 ) {
 
-    public AuthResponse(String accessToken, String refreshToken, Long userId, String email, String fullName) {
-        this(accessToken, refreshToken, "Bearer", userId, email, fullName);
+    public AuthResponse {
+        if (tokenType == null || tokenType.isBlank()) {
+            tokenType = "Bearer";
+        }
     }
 }

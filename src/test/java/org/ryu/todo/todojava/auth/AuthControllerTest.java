@@ -57,7 +57,9 @@ class AuthControllerTest {
 
         AuthResponse response = new AuthResponse(
                 "access-token",
-                "refresh-token",1L,"john@mail.com","John Doe"
+                "refresh-token",
+                null,
+                1L,"john@mail.com","John Doe"
         );
 
         when(authService.register(any(RegisterRequest.class)))
@@ -84,7 +86,8 @@ class AuthControllerTest {
 
         AuthResponse response = new AuthResponse(
                 "access-token",
-                "refresh-token",1L,"email@example.com","example"
+                "refresh-token",null,
+                1L,"email@example.com","example"
         );
 
         when(authService.login(any(LoginRequest.class)))
@@ -110,7 +113,8 @@ class AuthControllerTest {
 
         AuthResponse response = new AuthResponse(
                 "new-access-token",
-                "new-refresh-token",1L,"email@example.com","example"
+                "new-refresh-token",null,
+                1L,"email@example.com","example"
         );
 
         when(authService.refresh(any(RefreshRequest.class)))
